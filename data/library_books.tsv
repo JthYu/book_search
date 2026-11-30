@@ -1,0 +1,102 @@
+book_id	title	language	era	genre	provider	source	category	edition_note
+HLM	红楼梦	zh	清代	章回小说	Project Gutenberg	https://www.gutenberg.org/ebooks/24264	中文古籍	古籍数字文本
+M01	Hello 算法	zh	21世纪	算法	krahets/hello-algo	https://github.com/krahets/hello-algo/tree/e6bd76fb753374929829a9cfb1d330d4c85ad82e	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+M02	动手学深度学习	zh	21世纪	深度学习	d2l-ai/d2l-zh	https://github.com/d2l-ai/d2l-zh/tree/e6b18ccea71451a55fcd861d7b96fddf2587b09a	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+M03	ECMAScript 6 入门	zh	21世纪	编程语言	ruanyf/es6tutorial	https://github.com/ruanyf/es6tutorial/tree/d27a751258f25cb4d27de70161d3bcd7fe19251e	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+M04	Pro Git 中文版	zh	21世纪	版本控制	progit/progit2-zh	https://github.com/progit/progit2-zh/tree/09db867f3ff66ffc16484d202c7a7546ef69183a	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+M05	Happy-LLM	zh	21世纪	人工智能	datawhalechina/happy-llm	https://github.com/datawhalechina/happy-llm/tree/1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN01	把时间当作朋友	zh	21世纪	时间管理	xiaolai/time-as-a-friend	https://github.com/xiaolai/time-as-a-friend/tree/ba8305dc38a1868b78acf44136d1a0d3bf5d0af2	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN02	自学是门手艺	zh	21世纪	学习方法	xiaolai/the-craft-of-selfteaching	https://github.com/xiaolai/the-craft-of-selfteaching/tree/987a8e8a9ce205b63886510e145437d14d8a13a4	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN03	零基础学 Python	zh	21世纪	编程语言	qiwsir/StarterLearningPython	https://github.com/qiwsir/StarterLearningPython/tree/635e5a974d3fc16bcc43a2b3b12232e1f3fce01d	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN04	机器学习公式详解（南瓜书）	zh	21世纪	数学与机器学习	datawhalechina/pumpkin-book	https://github.com/datawhalechina/pumpkin-book/tree/58add39800dfbef65c93b2226d9a514f4cc9da0e	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN05	Joyful Pandas	zh	21世纪	数据分析	datawhalechina/joyful-pandas	https://github.com/datawhalechina/joyful-pandas/tree/484d9eca039a1dca66ecbe80dbeafab28886caac	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN06	动手学强化学习	zh	21世纪	强化学习	datawhalechina/easy-rl	https://github.com/datawhalechina/easy-rl	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN07	深入浅出 PyTorch	zh	21世纪	深度学习框架	datawhalechina/thorough-pytorch	https://github.com/datawhalechina/thorough-pytorch	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN08	动手学向量数据库	zh	21世纪	数据库	datawhalechina/easy-vecdb	https://github.com/datawhalechina/easy-vecdb/tree/3debf725958edc55ac47da44cf9487647af63640	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN09	从零开始构建智能体	zh	21世纪	智能体	datawhalechina/hello-agents	https://github.com/datawhalechina/hello-agents	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN10	基于 Transformers 的自然语言处理	zh	21世纪	计算语言学	datawhalechina/learn-nlp-with-transformers	https://github.com/datawhalechina/learn-nlp-with-transformers/tree/37564224eff8ef3c52c59708b74121c9c8b3d266	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN11	读懂大模型	zh	21世纪	人工智能	datawhalechina/so-large-lm	https://github.com/datawhalechina/so-large-lm/tree/2fe3caf27bc9f2f893c58ca1345cb0e05663baef	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN12	从零开始构建大语言模型	zh	21世纪	语言模型	datawhalechina/diy-llm	https://github.com/datawhalechina/diy-llm/tree/59321b4ec21ee35a069e643060e56d9af6cf0814	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN13	开源大模型食用指南	zh	21世纪	模型部署	datawhalechina/self-llm	https://github.com/datawhalechina/self-llm	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN14	Easy Vibe	zh	21世纪	辅助编程	datawhalechina/easy-vibe	https://github.com/datawhalechina/easy-vibe	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN15	机器学习面试知识整理（钥匙书）	zh	21世纪	机器学习	datawhalechina/key-book	https://github.com/datawhalechina/key-book/tree/c6eb72dc1e01d24ab3a92cac7a74acba1d8f8588	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN16	Wow Agent	zh	21世纪	智能体实践	datawhalechina/wow-agent	https://github.com/datawhalechina/wow-agent/tree/0f63e005de574b7866c360aa3a2a2b238b48fc9e	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN17	Wow Full-Stack	zh	21世纪	全栈开发	datawhalechina/wow-fullstack	https://github.com/datawhalechina/wow-fullstack/tree/c6bacf6e5c166e0959277d374106f0f51e6dbfa5	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN18	Hugging Multi-Agent	zh	21世纪	多智能体	datawhalechina/hugging-multi-agent	https://github.com/datawhalechina/hugging-multi-agent/tree/9ccd34a8d8362ecbffcaf640a64b2542435ba24e	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN19	利用 Python 进行数据分析（第 2 版）	zh	21世纪	数据分析	apachecn/pyda-2e-zh	https://github.com/apachecn/pyda-2e-zh/tree/04d3a4dff963b65bfec1a5245cff7d96bfc353b8	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN20	机器学习实战中文版	zh	21世纪	机器学习	apachecn/hands-on-ml-2e-zh	https://github.com/apachecn/hands-on-ml-2e-zh/tree/874d75ca3c4a3e266f3bb9505419fec9e0f11d98	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN21	Think Python 2 中文版	zh	21世纪	编程入门	apachecn/think-py-2e-zh	https://github.com/apachecn/think-py-2e-zh/tree/29a50e92c51eef38ae739df80014454d82a91b4f	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN22	Bash 脚本教程	zh	21世纪	系统工具	wangdoc/bash-tutorial	https://github.com/wangdoc/bash-tutorial/tree/0eb97b741ad95a7c243c196297ff0e685b1a4eac	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN23	TypeScript 教程	zh	21世纪	编程语言	wangdoc/typescript-tutorial	https://github.com/wangdoc/typescript-tutorial/tree/af3943a18219875aaef9af6b10ca756f2ab09841	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN24	C 语言教程	zh	21世纪	编程语言	wangdoc/clang-tutorial	https://github.com/wangdoc/clang-tutorial/tree/96e02b1bfb98243703f4dced594f6893bda5565d	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN25	SSH 教程	zh	21世纪	系统维护	wangdoc/ssh-tutorial	https://github.com/wangdoc/ssh-tutorial/tree/fb05431f62907a9c42147f7f9348a618a5134921	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN26	JavaScript 语言教程	zh	21世纪	编程语言	wangdoc/javascript-tutorial	https://github.com/wangdoc/javascript-tutorial/tree/84d50bb63511427d8e3c15e642ba456917e9649e	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN27	Go 语言高级编程	zh	21世纪	系统编程	chai2010/advanced-go-programming-book	https://github.com/chai2010/advanced-go-programming-book/tree/4447d098a22be363b6d3f1c202b6f887982962dd	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN28	Go 语言定制指南	zh	21世纪	编译技术	chai2010/go-ast-book	https://github.com/chai2010/go-ast-book/tree/6bb3a6f0f776d358245f1ae3e56da15f0a17e097	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN29	µGo 语言实现	zh	21世纪	编译技术	chai2010/ugo-compiler-book	https://github.com/chai2010/ugo-compiler-book/tree/db695a7dcd8b5b0003481415797d533c65f5215e	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN30	Go 命令教程	zh	21世纪	编程工具	hyper0x/go_command_tutorial	https://github.com/hyper0x/go_command_tutorial/tree/9a76c0675236f04b9584d98ee9b9a6001eb771cb	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN31	现代 C++ 教程	zh	21世纪	编程语言	changkun/modern-cpp-tutorial	https://github.com/changkun/modern-cpp-tutorial/tree/b7933b7bc7695415e6d2b9d5da7305e8cc72f495	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN32	CS-Notes	zh	21世纪	计算机基础	CyC2018/CS-Notes	https://github.com/CyC2018/CS-Notes/tree/fee5d2f7394c75bd5fb61b110c05a12a1b64c30c	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN33	互联网 Java 工程师进阶知识完全扫盲	zh	21世纪	软件工程	doocs/advanced-java	https://github.com/doocs/advanced-java/tree/8aa03929436ab88e6e34273ccf2281886843d91a	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN34	JavaGuide	zh	21世纪	软件工程	snailclimb/JavaGuide	https://github.com/snailclimb/JavaGuide/tree/a67570a0ae7ec262a942c01bb9238f4cf3999b24	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN35	JavaCore	zh	21世纪	编程语言	dunwu/javacore	https://github.com/dunwu/javacore/tree/27ab902df3ccea8b4850abdacce0659b9a25fc9e	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN36	Deno 钻研之术	zh	21世纪	软件开发	justjavac/deno-tutorial	https://github.com/justjavac/deno-tutorial/tree/bb0df69f5948d2ae4a8b26bdf4ffdcc648cb57ad	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN37	通过例子学 Rust	zh	21世纪	程序设计	rust-lang-cn/rust-by-example-cn	https://github.com/rust-lang-cn/rust-by-example-cn/tree/94ef6ea187d7de79e569ce59e8250090e8be2289	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN38	Rust 语言圣经	zh	21世纪	系统编程	sunface/rust-course	https://github.com/sunface/rust-course/tree/8f2ba63bf426b90a1628152843730867a9617e65	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN39	Rust 语言实战	zh	21世纪	程序设计	sunface/rust-by-practice	https://github.com/sunface/rust-by-practice/tree/fc561055b71b8356a78542e82794fa06d5fe00b0	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN40	rCore-Tutorial-Book v3	zh	21世纪	操作系统	rcore-os/rCore-Tutorial-Book-v3	https://github.com/rcore-os/rCore-Tutorial-Book-v3/tree/fe16ac12feea76333a6d189bbabf09594ff94cef	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN41	Docker 从入门到实践	zh	21世纪	容器	yeasy/docker_practice	https://github.com/yeasy/docker_practice/tree/05e756bb16df9fb71ad77b6d10d5bd4eab429b9d	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN42	区块链技术指南	zh	21世纪	分布式系统	yeasy/blockchain_guide	https://github.com/yeasy/blockchain_guide/tree/2896ab8c12184e8362ca9abd293b202b99a9e9e4	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN43	Flutter 实战	zh	21世纪	移动开发	FlutterChina/flutter-in-action	https://github.com/FlutterChina/flutter-in-action/tree/ac29e7176af9157f49707663e9e7c25fdb85c0f9	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN44	Effective Go 中文版	zh	21世纪	程序设计	bingohuang/effective-go-zh-en	https://github.com/bingohuang/effective-go-zh-en/tree/18f1398fa290ac9adf4729001db7a48c224241b3	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN45	机器学习实战教程	zh	21世纪	机器学习	Jack-Cherish/Machine-Learning	https://github.com/Jack-Cherish/Machine-Learning/tree/9460d4fdd99eddc918a32d9e335f83828fb2056f	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN46	JavaFamily	zh	21世纪	软件工程	AobingJava/JavaFamily	https://github.com/AobingJava/JavaFamily/tree/015249a6fae7552bb4b3591f1d0a2efb6c77db92	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN47	Java 编程要点	zh	21世纪	编程语言	waylau/essential-java	https://github.com/waylau/essential-java/tree/1212904f41ee82c263b0be6f8ae10dafc791f19f	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN48	Spring Boot 教程	zh	21世纪	软件工程	waylau/spring-boot-tutorial	https://github.com/waylau/spring-boot-tutorial/tree/fcdb2fefd33528e7be308d601c232acfa5fa74ef	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN49	和我一步步部署 Kubernetes	zh	21世纪	云计算	opsnull/follow-me-install-kubernetes-cluster	https://github.com/opsnull/follow-me-install-kubernetes-cluster/tree/80ef5fdc004ce79b6417782a0c78c18c20522871	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN50	WTF JavaScript 极简入门	zh	21世纪	编程语言	WTFAcademy/WTF-JavaScript	https://github.com/WTFAcademy/WTF-JavaScript/tree/273cb9c37942083fbe775222179b6061177563cd	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+CN51	WTF Ethers 极简入门	zh	21世纪	编程工具	WTFAcademy/WTF-Ethers	https://github.com/WTFAcademy/WTF-Ethers/tree/65c009f575ecd10509d0842fd954e44a7a9cb961	中文当代图书	作者或项目发布的当代电子书、教材或系统教程样本
+PG27166	呐喊	zh	20世纪	短篇小说	Project Gutenberg	https://www.gutenberg.org/ebooks/27166	中文近现代原作	近现代原作的数字转录，未核验纸本初版版次
+PG24042	彷徨	zh	20世纪	短篇小说	Project Gutenberg	https://www.gutenberg.org/ebooks/24042	中文近现代原作	近现代原作的数字转录，未核验纸本初版版次
+PG25242	野草	zh	20世纪	散文诗	Project Gutenberg	https://www.gutenberg.org/ebooks/25242	中文近现代原作	近现代原作的数字转录，未核验纸本初版版次
+PG25271	朝花夕拾	zh	20世纪	散文	Project Gutenberg	https://www.gutenberg.org/ebooks/25271	中文近现代原作	近现代原作的数字转录，未核验纸本初版版次
+PG25559	中国小说史略	zh	20世纪	文学史	Project Gutenberg	https://www.gutenberg.org/ebooks/25559	中文近现代原作	近现代原作的数字转录，未核验纸本初版版次
+PG54756	官场现形记	zh	20世纪初	小说	Project Gutenberg	https://www.gutenberg.org/ebooks/54756	中文近现代原作	近现代原作的数字转录，未核验纸本初版版次
+PG54567	二十年目睹之怪现状	zh	20世纪初	小说	Project Gutenberg	https://www.gutenberg.org/ebooks/54567	中文近现代原作	近现代原作的数字转录，未核验纸本初版版次
+ZG01	四时纂要	zh	唐	农家	汉语古典文本资料库	https://github.com/mahavivo/scripta-sinica	中文古籍	古籍数字文本
+ZG05	东坡志林	zh	宋	笔记	汉语古典文本资料库	https://github.com/mahavivo/scripta-sinica	中文古籍	古籍数字文本
+ZG08	百战奇略	zh	明	兵家	汉语古典文本资料库	https://github.com/mahavivo/scripta-sinica	中文古籍	古籍数字文本
+PG1727	The Odyssey	en	古典时代（英译）	史诗	Project Gutenberg	https://www.gutenberg.org/ebooks/1727	英文图书	英文原著或英语译本的电子版样本
+PG1497	The Republic	en	古典时代（英译）	哲学	Project Gutenberg	https://www.gutenberg.org/ebooks/1497	英文图书	英文原著或英语译本的电子版样本
+PG16328	Beowulf	en	中世纪（英译）	史诗	Project Gutenberg	https://www.gutenberg.org/ebooks/16328	英文图书	英文原著或英语译本的电子版样本
+PG1524	Hamlet	en	近代早期	戏剧	Project Gutenberg	https://www.gutenberg.org/ebooks/1524	英文图书	英文原著或英语译本的电子版样本
+PG20	Paradise Lost	en	17世纪	诗歌	Project Gutenberg	https://www.gutenberg.org/ebooks/20	英文图书	英文原著或英语译本的电子版样本
+PG3300	An Inquiry into the Nature and Causes of the Wealth of Nations	en	18世纪	经济学	Project Gutenberg	https://www.gutenberg.org/ebooks/3300	英文图书	英文原著或英语译本的电子版样本
+PG20203	The Autobiography of Benjamin Franklin	en	18世纪	自传	Project Gutenberg	https://www.gutenberg.org/ebooks/20203	英文图书	英文原著或英语译本的电子版样本
+PG1342	Pride and Prejudice	en	19世纪	小说	Project Gutenberg	https://www.gutenberg.org/ebooks/1342	英文图书	英文原著或英语译本的电子版样本
+PG84	Frankenstein	en	19世纪	科幻小说	Project Gutenberg	https://www.gutenberg.org/ebooks/84	英文图书	英文原著或英语译本的电子版样本
+PG1661	The Adventures of Sherlock Holmes	en	19世纪	侦探小说	Project Gutenberg	https://www.gutenberg.org/ebooks/1661	英文图书	英文原著或英语译本的电子版样本
+PG11	Alice's Adventures in Wonderland	en	19世纪	儿童文学	Project Gutenberg	https://www.gutenberg.org/ebooks/11	英文图书	英文原著或英语译本的电子版样本
+PG205	Walden	en	19世纪	哲学散文	Project Gutenberg	https://www.gutenberg.org/ebooks/205	英文图书	英文原著或英语译本的电子版样本
+PG132	On the Origin of Species	en	19世纪	科学	Project Gutenberg	https://www.gutenberg.org/ebooks/132	英文图书	英文原著或英语译本的电子版样本
+PG2554	Crime and Punishment	en	19世纪	小说（英译）	Project Gutenberg	https://www.gutenberg.org/ebooks/2554	英文图书	英文原著或英语译本的电子版样本
+PG36	The War of the Worlds	en	19世纪	科幻小说	Project Gutenberg	https://www.gutenberg.org/ebooks/36	英文图书	英文原著或英语译本的电子版样本
+PG55	The Wonderful Wizard of Oz	en	20世纪	儿童文学	Project Gutenberg	https://www.gutenberg.org/ebooks/55	英文图书	英文原著或英语译本的电子版样本
+PG27827	The Great Gatsby	en	20世纪	小说	Project Gutenberg	https://www.gutenberg.org/ebooks/27827	英文图书	英文原著或英语译本的电子版样本
+PG2852	The Hound of the Baskervilles	en	20世纪	侦探小说	Project Gutenberg	https://www.gutenberg.org/ebooks/2852	英文图书	英文原著或英语译本的电子版样本
+PG215	The Call of the Wild	en	20世纪	冒险小说	Project Gutenberg	https://www.gutenberg.org/ebooks/215	英文图书	英文原著或英语译本的电子版样本
+M06	Psychology 2e	en	21世纪	心理学	OpenStax	https://github.com/openstax/osbooks-psychology/tree/43035bcc5dd238f2e236ef532a01f11d6a59fc9d	英文图书	英文原著或英语译本的电子版样本
+M07	Astronomy 2e	en	21世纪	天文学	OpenStax	https://github.com/openstax/osbooks-astronomy/tree/dff6acf8df597ceda73985308f838ed38417a606	英文图书	英文原著或英语译本的电子版样本
+M08	U.S. History	en	21世纪	美国历史	OpenStax	https://github.com/openstax/osbooks-us-history/tree/c05b860a035ff59a2ca1fd44339ef86694e09b57	英文图书	英文原著或英语译本的电子版样本
+M09	Introduction to Sociology 3e	en	21世纪	社会学	OpenStax	https://github.com/openstax/osbooks-introduction-sociology/tree/ab8839c5c5340cb4dffbc310699da450549deb20	英文图书	英文原著或英语译本的电子版样本
+M10	Think Python (3rd edition)	en	21世纪	编程	AllenDowney/ThinkPython	https://github.com/AllenDowney/ThinkPython/tree/685577f433c5e2dc4d486d11c96fcb9f6c80d5b7	英文图书	英文原著或英语译本的电子版样本
+PG51620	尔雅	zh	古代	训诂工具书	Project Gutenberg	https://www.gutenberg.org/ebooks/51620	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+PG27294	方言	zh	汉	方言工具书	Project Gutenberg	https://www.gutenberg.org/ebooks/27294	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+PG54670	裨海纪游	zh	清	台湾地方文献	Project Gutenberg	https://www.gutenberg.org/ebooks/54670	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+PG27218	台湾外记	zh	清	台湾地方文献	Project Gutenberg	https://www.gutenberg.org/ebooks/27218	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+PG27165	西湖梦寻	zh	明	杭州地方文献	Project Gutenberg	https://www.gutenberg.org/ebooks/27165	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+PG27292	梦溪笔谈	zh	宋	科技笔记与工具书	Project Gutenberg	https://www.gutenberg.org/ebooks/27292	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+PG62791	沪语开路	zh	20世纪初	方言教材及工具书	Project Gutenberg	https://www.gutenberg.org/ebooks/62791	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+PG23876	徐霞客游记	zh	明	地理文献	Project Gutenberg	https://www.gutenberg.org/ebooks/23876	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+O01	考研数学一公式手册	zh	21世纪	数学	ULing19/Codex-for-learning-math	https://github.com/ULing19/Codex-for-learning-math/tree/eed75114fc219e1be6f03c83bc47c2e02840232a	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次
+O02	豌豆花下猫 Python 周刊（选辑）	zh	21世纪	期刊	chinesehuazhou/python-weekly	https://github.com/chinesehuazhou/python-weekly/tree/042c6d754a0b946dec7015a8062b6812a679ccee	其他	按期刊汇编、地方文献或工具书归类，只计入此类一次

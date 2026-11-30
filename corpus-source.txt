@@ -4,3 +4,20 @@
 下载来源：https://library.melbac.org/pguttenberg/etext/24264.html
 整理：按回号拆为 UTF-8 文本，保留回目、正文与原文件的字形，移除书前后电子书说明和第四十五回的重复回目。
 测试口径：逐章扫描回目和正文，统计查询字出现在哪些文件中。
+
+阶段 4 扩展样本
+data/library_books.tsv 记录作者或出品方的书目来源页、语言、时代和题材。
+data/library_sources.tsv 记录下载地址、原始格式、编码及 Git blob / SHA-256 校验值。
+
+中文古籍选自汉语古典文本资料库子藏：https://github.com/mahavivo/scripta-sinica
+中英文古典和近现代公版书选自 Project Gutenberg，具体书目见清单：
+https://www.gutenberg.org/
+当代技术读物选自《Hello 算法》《动手学深度学习》《ECMAScript 6 入门》
+《Pro Git》中文版、《Happy-LLM》和 Think Python 3e。书目链接指向使用的源码版本。
+OpenStax 当代教材取自 Psychology 2e、Astronomy 2e、U.S. History、
+Introduction to Sociology 3e，对应源码页提供作者、出品方和 CC BY-NC-SA 4.0 许可信息。
+《Hello 算法》《Happy-LLM》为 CC BY-NC-SA 4.0，《ECMAScript 6 入门》为 CC BY-NC 4.0，
+《Pro Git》中文版为 CC BY-NC-SA 3.0。其他来源的声明见各书目链接。
+
+下载文本在本机清洗并截取，源码包附书单和下载脚本。古典译作的时代按原作标记。
+其中 Gutenberg 下载地址使用镜像，校验值用于确认每次运行采用相同版本。

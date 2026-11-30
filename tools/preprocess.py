@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+import re
 
 import jieba
 from opencc import OpenCC
@@ -17,7 +18,7 @@ def read_stopwords(path):
     }
 
 
-def preprocess(source, count, output, stopwords_path, userdict_path):
+def preprocess(source, count, output, stopwords_path, userdict_path, english_docs=()):
     converter = OpenCC("t2s")
     tokenizer = jieba.Tokenizer()
     if userdict_path is not None:
@@ -31,12 +32,16 @@ def preprocess(source, count, output, stopwords_path, userdict_path):
 
     for doc_id in range(1, count + 1):
         filename = f"{doc_id:03d}.txt"
-        normalized = converter.convert(
-            (source / filename).read_text(encoding="utf-8-sig")
-        )
+        text = (source / filename).read_text(encoding="utf-8-sig")
+        if doc_id in english_docs:
+            normalized = text.casefold()
+            tokens = re.findall(r"[a-z]+|[0-9]+", normalized)
+        else:
+            normalized = converter.convert(text)
+            tokens = tokenizer.cut(normalized, HMM=False)
         (normalized_dir / filename).write_text(normalized, encoding="utf-8")
         with (tokens_dir / filename).open("w", encoding="utf-8", newline="\n") as output_file:
-            for token in tokenizer.cut(normalized, HMM=False):
+            for token in tokens:
                 if token.isalnum() and token not in stopwords:
                     output_file.write(token + "\n")
 
