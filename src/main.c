@@ -30,6 +30,7 @@ typedef struct Entry
     size_t capacity;
     struct Entry *next;
     PostingSkip *skip;
+    uint64_t offset; // 这个词的倒排表在磁盘文件中的字节偏移
     char token[];
 } Entry;
 
@@ -288,13 +289,13 @@ static int index_words(Index *index, const char *path, int doc_id)
 }
 
 // 建立索引表模块
-static int build_index(Index *index, const char *directory, int chapter_count,
-                       int word_mode)
+static int build_index(Index *index, const char *directory, int first_doc_id,
+                       int doc_count, int word_mode)
 {
-    for (int i = 0; i < chapter_count; i++)
+    for (int i = 0; i < doc_count; i++)
     {
-        int doc_id = i + 1; // 章节编号
-        char path[1024];    // 路径字符串
+        int doc_id = first_doc_id + i; // 章节编号
+        char path[1024];               // 路径字符串
         // snprintf返回路径需要的字符数，这里是 20
         int length = snprintf(path, sizeof path, "%s/%03d.txt", directory, doc_id); // path里是 "build/tokens/001.txt"
         if (length < 0 || (size_t)length >= sizeof path)
@@ -312,6 +313,509 @@ static int build_index(Index *index, const char *directory, int chapter_count,
         }
     }
     return 1;
+}
+
+static int compare_entries(const void *a, const void *b)
+{
+    Entry *const *left = a;
+    Entry *const *right = b;
+    return strcmp((*left)->token, (*right)->token);
+}
+
+static int write_run(const Index *index, FILE *out)
+{
+    size_t count = 0;
+    for (size_t b = 0; b < BUCKET_COUNT; b++)
+    {
+        for (Entry *entry = index->buckets[b]; entry; entry = entry->next)
+        {
+            count++;
+        }
+    }
+    if (count == 0)
+    {
+        return 1;
+    }
+
+    Entry **entries = malloc(count * sizeof *entries);
+    if (entries == NULL)
+    {
+        return 0;
+    }
+
+    size_t n = 0;
+    for (size_t b = 0; b < BUCKET_COUNT; b++)
+    {
+        for (Entry *entry = index->buckets[b]; entry; entry = entry->next)
+        {
+            entries[n++] = entry;
+        }
+    }
+    qsort(entries, count, sizeof *entries, compare_entries);
+
+    int ok = 1;
+    for (size_t i = 0; i < count && ok; i++)
+    {
+        Entry *entry = entries[i];
+        ok = fprintf(out, "%s\t%zu", entry->token, entry->count) >= 0;
+        for (size_t j = 0; j < entry->count && ok; j++)
+        {
+            ok = fprintf(out, "\t%d", entry->postings[j]) >= 0;
+        }
+        if (ok)
+        {
+            ok = fputc('\n', out) != EOF;
+        }
+    }
+
+    free(entries);
+    return ok;
+}
+
+static int build_runs(const char *directory, int total, int block_size,
+                      const char *run_dir)
+{
+    int processed = 0;
+    int run_id = 0;
+    while (processed < total)
+    {
+        int remaining = total - processed;
+        int count = remaining < block_size ? remaining : block_size;
+
+        char path[1024];
+        int length = snprintf(path, sizeof path, "%s/run_%03d.tsv",
+                              run_dir, ++run_id);
+        if (length < 0 || (size_t)length >= sizeof path)
+        {
+            fprintf(stderr, "Run path is too long.\n");
+            return 0;
+        }
+
+        Index block = {0};
+        if (!build_index(&block, directory, processed + 1, count, 1))
+        {
+            free_index(&block);
+            return 0;
+        }
+
+        FILE *out = fopen(path, "wb");
+        if (out == NULL)
+        {
+            perror(path);
+            free_index(&block);
+            return 0;
+        }
+
+        int ok = write_run(&block, out);
+        if (fclose(out) != 0)
+        {
+            ok = 0;
+        }
+        free_index(&block);
+        if (!ok)
+        {
+            fprintf(stderr, "Cannot write run: %s\n", path);
+            remove(path);
+            return 0;
+        }
+
+        processed += count;
+    }
+    return 1;
+}
+
+typedef struct
+{
+    FILE *file;                    // 这一块对应的 TSV 文件
+    char token[QUERY_BUFFER_SIZE]; // 当前行的词
+    int count;                     // 当前行有几个文档号
+} RunCursor;
+
+static int read_run_header(RunCursor *run)
+{
+    FILE *file = run->file;
+    int ch = fgetc(file);
+    if (ch == EOF)
+    {
+        return ferror(file) ? -1 : 0;
+    }
+
+    // 读第一个 Tab 之前的词。
+    size_t length = 0;
+    while (ch != '\t')
+    {
+        if (ch == EOF || ch == '\n' || ch == '\r' || ch == '\0' ||
+            length == sizeof run->token - 1)
+        {
+            return -1;
+        }
+        run->token[length++] = (char)ch;
+        ch = fgetc(file);
+    }
+    if (length == 0)
+    {
+        return -1;
+    }
+    run->token[length] = '\0';
+
+    // 读第二个 Tab 之前的文档号个数。
+    int count = 0;
+    ch = fgetc(file);
+    while (ch >= '0' && ch <= '9')
+    {
+        int digit = ch - '0';
+        if (count > (INT_MAX - digit) / 10)
+        {
+            return -1;
+        }
+        count = count * 10 + digit;
+        ch = fgetc(file);
+    }
+    if (count == 0 || ch != '\t')
+    {
+        return -1;
+    }
+
+    run->count = count;
+    return 1;
+}
+
+static int advance_run(RunCursor *run)
+{
+    run->count = 0;
+    return read_run_header(run) >= 0;
+}
+
+static int read_run_doc_id(FILE *file, int end_char, int *doc_id)
+{
+    int value = 0;
+    int ch = fgetc(file);
+
+    while (ch >= '0' && ch <= '9')
+    {
+        int digit = ch - '0';
+        if (value > (INT_MAX - digit) / 10)
+        {
+            return 0;
+        }
+        value = value * 10 + digit;
+        ch = fgetc(file);
+    }
+
+    if (value == 0 || ch != end_char)
+    {
+        return 0;
+    }
+
+    *doc_id = value;
+    return 1;
+}
+
+static int write_posting_id(FILE *postings, int doc_id)
+{
+    uint32_t id = (uint32_t)doc_id;
+    unsigned char bytes[4] = {
+        (unsigned char)(id & 0xffu),
+        (unsigned char)((id >> 8) & 0xffu),
+        (unsigned char)((id >> 16) & 0xffu),
+        (unsigned char)((id >> 24) & 0xffu)};
+
+    return fwrite(bytes, 1, sizeof bytes, postings) == sizeof bytes;
+}
+
+static int merge_open_runs(RunCursor *runs, size_t run_count, FILE *out, FILE *dictionary, FILE *postings)
+{
+    uint64_t offset = 0;
+    for (size_t i = 0; i < run_count; i++)
+    {
+        if (!advance_run(&runs[i]))
+        {
+            return 0;
+        }
+    }
+
+    for (;;)
+    {
+        const char *smallest = NULL;
+        for (size_t i = 0; i < run_count; i++)
+        {
+            if (runs[i].count > 0 &&
+                (smallest == NULL || strcmp(runs[i].token, smallest) < 0))
+            {
+                smallest = runs[i].token;
+            }
+        }
+
+        if (smallest == NULL)
+        {
+            return 1;
+        }
+
+        char token[sizeof runs[0].token];
+        strcpy(token, smallest);
+
+        size_t total = 0;
+        for (size_t i = 0; i < run_count; i++)
+        {
+            if (runs[i].count > 0 && strcmp(runs[i].token, token) == 0)
+            {
+                total += (size_t)runs[i].count;
+            }
+        }
+
+        if (postings != NULL)
+        {
+            if (total > (UINT64_MAX - offset) / 4 ||
+                fprintf(dictionary, "%s\t%llu\t%zu\n", token,
+                        (unsigned long long)offset, total) < 0)
+            {
+                return 0;
+            }
+        }
+        else if (fprintf(out, "%s\t%zu", token, total) < 0)
+        {
+            return 0;
+        }
+
+        for (size_t i = 0; i < run_count; i++)
+        {
+            RunCursor *run = &runs[i];
+            if (run->count == 0 || strcmp(run->token, token) != 0)
+            {
+                continue;
+            }
+
+            for (int j = 0; j < run->count; j++)
+            {
+                int doc_id;
+                int end_char = j == run->count - 1 ? '\n' : '\t';
+                if (!read_run_doc_id(run->file, end_char, &doc_id))
+                {
+                    return 0;
+                }
+
+                if (postings != NULL)
+                {
+                    if (!write_posting_id(postings, doc_id))
+                    {
+                        return 0;
+                    }
+                    offset += 4;
+                }
+                else if (fprintf(out, "\t%d", doc_id) < 0)
+                {
+                    return 0;
+                }
+            }
+
+            if (!advance_run(run))
+            {
+                return 0;
+            }
+        }
+
+        if (postings == NULL && fputc('\n', out) == EOF)
+        {
+            return 0;
+        }
+    }
+}
+
+static int merge_run_files(char *const paths[], size_t count, FILE *dictionary, FILE *postings)
+{
+    RunCursor *runs = calloc(count, sizeof *runs);
+    if (runs == NULL)
+    {
+        fprintf(stderr, "Cannot allocate run cursors.\n");
+        return 0;
+    }
+
+    size_t opened = 0;
+    while (opened < count)
+    {
+        runs[opened].file = fopen(paths[opened], "rb");
+        if (runs[opened].file == NULL)
+        {
+            perror(paths[opened]);
+            break;
+        }
+        opened++;
+    }
+
+    int ok = 0;
+    if (opened == count)
+    {
+        ok = merge_open_runs(runs, count, stdout, dictionary, postings);
+        if (postings == NULL && fflush(stdout) == EOF)
+        {
+            ok = 0;
+        }
+        if (!ok)
+        {
+            fprintf(stderr, "Cannot merge run files.\n");
+        }
+    }
+
+    for (size_t i = 0; i < opened; i++)
+    {
+        fclose(runs[i].file);
+    }
+    free(runs);
+    return ok;
+}
+
+static int build_disk_files(const char *dict_path, const char *postings_path,
+                            char *const paths[], size_t count)
+{
+    FILE *dictionary = fopen(dict_path, "wb");
+    if (dictionary == NULL)
+    {
+        perror(dict_path);
+        return 0;
+    }
+
+    FILE *postings = fopen(postings_path, "wb");
+    if (postings == NULL)
+    {
+        perror(postings_path);
+        fclose(dictionary);
+        remove(dict_path);
+        return 0;
+    }
+
+    int ok = merge_run_files(paths, count, dictionary, postings);
+    int dictionary_closed = fclose(dictionary) == 0;
+    int postings_closed = fclose(postings) == 0;
+
+    if (!ok || !dictionary_closed || !postings_closed)
+    {
+        fprintf(stderr, "Could not write the disk index.\n");
+        remove(dict_path);
+        remove(postings_path);
+        return 0;
+    }
+    return 1;
+}
+
+typedef struct
+{
+    Index *dictionary;
+    FILE *postings;
+    int read_error;
+    size_t reads;
+} DiskIndex;
+
+static int load_dictionary(Index *index, FILE *file)
+{
+    char line[QUERY_BUFFER_SIZE + 64];
+
+    while (fgets(line, sizeof line, file) != NULL)
+    {
+        char *offset_text = strchr(line, '\t');
+        if (offset_text == NULL || offset_text == line)
+        {
+            return 0;
+        }
+        *offset_text++ = '\0';
+
+        char *end;
+        errno = 0;
+        unsigned long long offset = strtoull(offset_text, &end, 10);
+        if (errno == ERANGE || offset_text[0] < '0' ||
+            offset_text[0] > '9' || *end != '\t' ||
+            offset > UINT64_MAX || offset % 4 != 0)
+        {
+            return 0;
+        }
+
+        char *count_text = end + 1;
+        errno = 0;
+        long count = strtol(count_text, &end, 10);
+        if (errno == ERANGE || count < 1 || count > INT_MAX ||
+            strcmp(end, "\n") != 0)
+        {
+            return 0;
+        }
+
+        size_t bucket = bucket_for(line);
+        if (find_entry(index, bucket, line) != NULL)
+        {
+            return 0;
+        }
+
+        size_t token_size = strlen(line) + 1;
+        Entry *entry = calloc(1, sizeof *entry + token_size);
+        if (entry == NULL)
+        {
+            return 0;
+        }
+
+        memcpy(entry->token, line, token_size);
+        entry->offset = (uint64_t)offset;
+        entry->count = (size_t)count;
+        entry->next = index->buckets[bucket];
+        index->buckets[bucket] = entry;
+    }
+
+    return !ferror(file);
+}
+
+static QueryResult lookup_disk(const void *context, const char *token)
+{
+    DiskIndex *disk = (DiskIndex *)context;
+    size_t bucket = bucket_for(token);
+    const Entry *entry = find_entry(disk->dictionary, bucket, token);
+
+    if (entry == NULL || disk->read_error)
+    {
+        return (QueryResult){0};
+    }
+
+    _Static_assert(sizeof(int) == 4, "Expected 4-byte int");
+
+    if (entry->count > SIZE_MAX / sizeof(int) ||
+        entry->offset > LONG_MAX ||
+        fseek(disk->postings, (long)entry->offset, SEEK_SET) != 0)
+    {
+        disk->read_error = 1;
+        return (QueryResult){0};
+    }
+
+    int *ids = malloc(entry->count * sizeof *ids);
+    if (ids == NULL)
+    {
+        disk->read_error = 1;
+        return (QueryResult){0};
+    }
+
+    disk->reads++;
+    if (fread(ids, sizeof *ids, entry->count, disk->postings) != entry->count)
+    {
+        free(ids);
+        disk->read_error = 1;
+        return (QueryResult){0};
+    }
+
+    unsigned char *bytes = (unsigned char *)ids;
+    for (size_t i = 0; i < entry->count; i++)
+    {
+        const unsigned char *p = bytes + 4 * i;
+        uint32_t id = (uint32_t)p[0] |
+                      ((uint32_t)p[1] << 8) |
+                      ((uint32_t)p[2] << 16) |
+                      ((uint32_t)p[3] << 24);
+
+        if (id == 0 || id > INT_MAX ||
+            (i > 0 && id <= (uint32_t)ids[i - 1]))
+        {
+            free(ids);
+            disk->read_error = 1;
+            return (QueryResult){0};
+        }
+        ids[i] = (int)id;
+    }
+
+    return (QueryResult){.ids = ids, .count = entry->count, .owned = ids};
 }
 
 static int build_skip_levels(Index *index)
@@ -395,7 +899,7 @@ static void print_index_stats(const Index *index, int skip_mode)
 }
 
 // 查询模块
-static int run_queries(const Index *index, const char *path, int word_mode)
+static int run_queries(const void *index, LookupTerm lookup, const char *path, int word_mode, DiskIndex *disk)
 {
     FILE *file = fopen(path, "rb");
     if (file == NULL)
@@ -437,7 +941,11 @@ static int run_queries(const Index *index, const char *path, int word_mode)
         }
         QueryResult result; // 查询结果
         double started = now_ms();
-        const char *error = evaluate_query(token, index, lookup_term, word_mode, &result);
+        if (disk != NULL)
+        {
+            disk->reads = 0;
+        }
+        const char *error = evaluate_query(token, index, lookup, word_mode, &result);
         double elapsed = now_ms() - started;
         if (error != NULL)
         {
@@ -445,8 +953,20 @@ static int run_queries(const Index *index, const char *path, int word_mode)
             fclose(file);
             return 0;
         }
+        if (disk != NULL && disk->read_error)
+        {
+            fprintf(stderr, "Cannot read postings from the disk index.\n");
+            free(result.owned);
+            fclose(file);
+            return 0;
+        }
+
         print_postings(token, result);
         printf("  Query: %.4f ms\n", elapsed);
+        if (disk != NULL)
+        {
+            printf("Posting reads: %zu\n", disk->reads);
+        }
         free(result.owned);
     }
 
@@ -459,9 +979,80 @@ static int run_queries(const Index *index, const char *path, int word_mode)
     return ok;
 }
 
+static int query_disk_files(const char *dict_path, const char *postings_path,
+                            const char *query_path)
+{
+    FILE *dictionary = fopen(dict_path, "rb");
+    if (dictionary == NULL)
+    {
+        perror(dict_path);
+        return 0;
+    }
+
+    Index index = {0};
+    int ok = load_dictionary(&index, dictionary);
+    fclose(dictionary);
+    if (!ok)
+    {
+        fprintf(stderr, "Cannot load dictionary: %s\n", dict_path);
+        free_index(&index);
+        return 0;
+    }
+
+    FILE *postings = fopen(postings_path, "rb");
+    if (postings == NULL)
+    {
+        perror(postings_path);
+        free_index(&index);
+        return 0;
+    }
+
+    DiskIndex disk = {.dictionary = &index, .postings = postings};
+    ok = run_queries(&disk, lookup_disk, query_path, 1, &disk);
+    fclose(postings);
+    free_index(&index);
+    return ok;
+}
+
 // eg:指令为.\book_search.exe build/tokens 120 tests/stage3_queries.txt --words --skip
 int main(int argc, char *argv[]) // 把终端这条命令按空格分成几块：运行的程序，按章编号的文件（目录），总章数，查询文件，mode开关，skip开关
 {
+    if (argc >= 2 && strcmp(argv[1], "--merge-runs") == 0)
+    {
+        if (argc < 3)
+        {
+            fprintf(stderr, "Usage: book_search --merge-runs <run-file> [<run-file> ...]\n");
+            return EXIT_FAILURE;
+        }
+        return merge_run_files(argv + 2, (size_t)(argc - 2), NULL, NULL)
+                   ? EXIT_SUCCESS
+                   : EXIT_FAILURE;
+    }
+
+    if (argc >= 2 && strcmp(argv[1], "--build-disk") == 0)
+    {
+        if (argc < 5)
+        {
+            fprintf(stderr, "Usage: book_search --build-disk <dictionary> <postings> <run-file> ...\n");
+            return EXIT_FAILURE;
+        }
+        return build_disk_files(argv[2], argv[3], argv + 4, (size_t)(argc - 4))
+                   ? EXIT_SUCCESS
+                   : EXIT_FAILURE;
+    }
+
+    if (argc >= 2 && strcmp(argv[1], "--query-disk") == 0)
+    {
+        if (argc != 5)
+        {
+            fprintf(stderr, "Usage: book_search --query-disk <dictionary> <postings> <query-file>\n");
+            return EXIT_FAILURE;
+        }
+        return query_disk_files(argv[2], argv[3], argv[4])
+                   ? EXIT_SUCCESS
+                   : EXIT_FAILURE;
+    }
+
     if (argc < 4 || argc > 6) // 保证终端的命令有[4,6]块
     {
         fprintf(stderr, "Usage: book_search <chapter-dir> <chapter-count> <query-file> [--words] [--skip]\n");
@@ -471,7 +1062,8 @@ int main(int argc, char *argv[]) // 把终端这条命令按空格分成几块�
     // word和skip两个开关默认为关着
     int word_mode = 0;
     int skip_mode = 0;
-    for (int arg = 4; arg < argc; arg++)
+    int write_runs = argc == 6 && strcmp(argv[4], "--write-runs") == 0;
+    for (int arg = 4; arg < argc && !write_runs; arg++)
     { // 看是否打开两个开关
         if (strcmp(argv[arg], "--words") == 0 && !word_mode)
         {
@@ -499,12 +1091,26 @@ int main(int argc, char *argv[]) // 把终端这条命令按空格分成几块�
         return EXIT_FAILURE;
     }
 
+    if (write_runs)
+    {
+        errno = 0;
+        long block_size = strtol(argv[5], &end, 10);
+        if (errno == ERANGE || *end != '\0' || block_size < 1 || block_size > INT_MAX)
+        {
+            fprintf(stderr, "Block size must be a positive integer.\n");
+            return EXIT_FAILURE;
+        }
+        return build_runs(argv[1], (int)count, (int)block_size, argv[3])
+                   ? EXIT_SUCCESS
+                   : EXIT_FAILURE;
+    }
+
     Index index = {0};
     double started = now_ms();
     // 前半部分：去 build/tokens（2） 读 120 回（3），按词建立索引（4），把结果存到 index 里（1）
     // 后半：skip_mode是1，才调用 build_skip_levels()
     // 建索引失败，或skip_mode=1但建跳表失败，才进入if
-    if (!build_index(&index, argv[1], (int)count, word_mode) || (skip_mode && !build_skip_levels(&index)))
+    if (!build_index(&index, argv[1], 1, (int)count, word_mode) || (skip_mode && !build_skip_levels(&index)))
     {
         free_index(&index);
         return EXIT_FAILURE;
@@ -512,7 +1118,7 @@ int main(int argc, char *argv[]) // 把终端这条命令按空格分成几块�
     printf("Indexed %ld chapters in %.3f ms\n", count, now_ms() - started);
 
     print_index_stats(&index, skip_mode);
-    int ok = run_queries(&index, argv[3], word_mode);
+    int ok = run_queries(&index, lookup_term, argv[3], word_mode, NULL);
     free_index(&index);
     return ok ? EXIT_SUCCESS : EXIT_FAILURE;
 }

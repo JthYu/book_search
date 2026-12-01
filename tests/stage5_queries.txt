@@ -1,0 +1,5 @@
+aabb
+aabb AND aacd
+aabb OR aacd
+aabb NOT aacd
+stagefivequeryabsentword
